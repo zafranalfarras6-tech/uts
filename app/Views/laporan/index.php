@@ -8,14 +8,14 @@
 </head>
 <body class="bg-light">
 <div class="container py-4">
-    <h3 class="mb-4"><?= esc($title ?? 'Laporan Penjualan Motor'); ?></h3>
+    <h3 class="mb-4"><?= esc($title ?? 'Laporan Penjualan laptop'); ?></h3>
 
     <!-- FORM FILTER MERK (METODE GET) -->
     <div class="card shadow-sm border-0 mb-4">
         <div class="card-body p-4">
             <form method="GET" action="<?= base_url('laporan'); ?>" class="row g-3 align-items-end">
                 <div class="col-md-9">
-                    <label class="form-label fw-bold">Pilih Merk Kendaraan</label>
+                    <label class="form-label fw-bold">Pilih Merk Laptop</label>
                     <select name="merk" class="form-select">
                         <option value="">-- Semua Merk --</option>
                         <?php foreach ($daftar_merk as $m): ?>
@@ -43,8 +43,8 @@
                             <th>No</th>
                             <th>No Faktur</th>
                             <th>Tgl Jual</th>
-                            <th>Konsumen / Pembeli</th>
-                            <th>Kendaraan / Motor</th>
+                            <th>Pelanggan</th>
+                            <th>Laptop / Gadget</th>
                             <th>Harga Satuan</th>
                             <th>Qty</th>
                             <th>Total Bayar</th>
@@ -64,7 +64,7 @@
                                         <span class="badge bg-light text-dark"><?= esc($row['no_faktur']); ?></span>
                                     </td>
                                     <td class="text-center">
-                                        <?= date('d/m/Y', strtotime($row['tanggal_penjualan'])); ?>
+                                        <?= date('d/m/Y', strtotime($row['tgl_penjualan'])); ?>
                                     </td>
                                     <!-- Data dari Tabel pelanggan -->
                                     <td>
@@ -73,9 +73,9 @@
                                     </td>
                                     <!-- Data dari Tabel motor -->
                                     <td>
-                                        <b><?= esc($row['nama_motor']); ?></b><br>
+                                        <b><?= esc($row['nama_laptop']); ?></b><br>
                                         <span class="badge bg-info text-dark"><?= esc($row['merk']); ?></span>
-                                        <span class="badge bg-secondary"><?= esc($row['tipe']); ?></span>
+                                        <span class="badge bg-secondary"><?= esc($row['processor']);  ?></span>
                                     </td>
                                     <td class="text-end">Rp <?= number_format($row['harga'], 0, ',', '.'); ?></td>
                                     <td class="text-center fw-bold"><?= esc($row['jumlah_beli']); ?> unit</td>

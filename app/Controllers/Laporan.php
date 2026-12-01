@@ -10,7 +10,7 @@ class Laporan extends BaseController {
 
         // 2. Ambil data dari Model dan kirim langsung ke View (Sangat Ringkas!)
         $data = [
-            'title'         => 'Laporan Penjualan Motor',
+            'title'         => 'Laporan Penjualan Laptop',
             'laporan'       => $model->getLaporanPenjualan($merk),
             'daftar_merk'   => $model->getDaftarMerk(),
             'merk_terpilih' => $merk,
